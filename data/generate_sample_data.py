@@ -1,20 +1,4 @@
-"""
-generate_sample_data.py
-------------------------
-Generates a SYNTHETIC customer-churn dataset that mirrors the structure of the
-well-known "Telco Customer Churn" dataset (IBM/Kaggle).
 
-WHY THIS EXISTS:
-This project is designed so you can plug in the REAL Telco Customer Churn CSV
-(download from Kaggle: "WA_Fn-UseC_-Telco-Customer-Churn.csv") and everything
-downstream (train.py, app.py) will work unmodified, because column names match.
-
-If you don't have the real file, this script creates a synthetic dataset with
-the same columns, realistic relationships between features and churn (e.g.
-month-to-month contracts + high charges + low tenure -> higher churn
-probability), and a realistic ~26% churn rate (class imbalance), so the whole
-pipeline (EDA, SMOTE, modeling, SHAP) behaves the way it would on real data.
-"""
 
 import numpy as np
 import pandas as pd
@@ -23,20 +7,7 @@ RANDOM_SEED = 42
 
 
 def generate_telco_like_data(n_customers: int = 5000) -> pd.DataFrame:
-    """
-    Create a synthetic dataset structurally identical to the Telco Customer
-    Churn dataset, with realistic feature-churn relationships baked in.
-
-    Parameters
-    ----------
-    n_customers : int
-        Number of customer rows to generate.
-
-    Returns
-    -------
-    pd.DataFrame
-        Synthetic customer churn dataset.
-    """
+    
     rng = np.random.default_rng(RANDOM_SEED)
 
     customer_ids = [f"{rng.integers(1000,9999)}-{''.join(rng.choice(list('ABCDEFGHIJKLMNOP'), 5))}"
